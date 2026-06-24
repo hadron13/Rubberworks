@@ -162,11 +162,9 @@ dependencies {
     interfaceInjectionData("dev.latvian.mods:kubejs-neoforge:$kubejs_version")
     implementation("dev.latvian.mods:kubejs-create-neoforge:$kubejs_create_version")
 
-
-    implementation("curse.maven:large-ore-deposits-318833:7301758")
-    implementation("curse.maven:forgeendertech-244844:7070495")
-    implementation("curse.maven:createaddition-439890:7262496")
-
+    implementation("curse.maven:terrablender-neoforge-940057:6054947")
+    implementation("curse.maven:glitchcore-955399:5660740")
+    implementation("curse.maven:biomes-o-plenty-220318:7251965")
 
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html

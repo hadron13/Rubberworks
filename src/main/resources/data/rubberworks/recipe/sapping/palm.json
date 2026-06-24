@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "type": "rubberworks:sapping",
+  "ingredients": [
+    {
+      "item": "biomesoplenty:palm_log"
+    },
+    {
+      "item": "biomesoplenty:palm_leaves"
+    }
+  ],
+  "results": [
+    {
+      "amount": 500,
+      "id": "minecraft:water"
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import io.github.hadron13.rubberworks.data.client.blockstates.*;
 import io.github.hadron13.rubberworks.blocks.sapper.SapperBlock;
 import io.github.hadron13.rubberworks.config.RubberworksStress;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlimeBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 
@@ -58,11 +60,22 @@ public class RubberworksBlocks {
 
     public static final BlockEntry<Block> RUBBER_BLOCK =  REGISTRATE.block("rubber_block", Block::new)
             .initialProperties(SharedProperties::stone)
-            .properties(p -> p.mapColor(MapColor.TERRACOTTA_BLACK).jumpFactor(1.5f).sound(SoundType.SLIME_BLOCK))
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_BLACK).sound(SoundType.WOOL))
             .blockstate((c, p) -> p.simpleBlock(c.get(), AssetLookup.standardModel(c, p)))
             .transform(pickaxeOnly())
             .lang("Rubber Block")
             .item()
             .build()
             .register();
+
+    public static final BlockEntry<SlimeBlock> RUBBER_SHEET_BLOCK =  REGISTRATE.block("rubber_sheet_block", SlimeBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_BLACK).jumpFactor(1.5f).sound(SoundType.WOOL))
+            .blockstate((c, p) -> p.simpleBlock(c.get(), AssetLookup.standardModel(c, p)))
+            .transform(pickaxeOnly())
+            .lang("Rubber Sheet Block")
+            .item()
+            .build()
+            .register();
+
 }

@@ -129,13 +129,15 @@ public class SapperBlockEntity extends KineticBlockEntity implements IHaveHoveri
 
                     SmartFluidTank localTank = tank.getPrimaryHandler();
 
+
+                    float efficiency = 1.0f;
                     if(otherSapperCounter > 0){
-                        float efficiency = 1.0f/(otherSapperCounter + 1.0f);
-                        outputFluid.setAmount((int) (outputFluid.getAmount() * efficiency));
+                        efficiency = 1.0f/(otherSapperCounter + 1.0f);
                     }
 
+
                     if(outputFluid != null)
-                        localTank.fill(outputFluid, EXECUTE);
+                        localTank.fill(outputFluid.copyWithAmount((int)(outputFluid.getAmount() * efficiency)), EXECUTE);
 
                     sapTimer = 200*32;
                     sendData();

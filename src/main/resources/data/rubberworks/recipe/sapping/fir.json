@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "type": "rubberworks:sapping",
+  "ingredients": [
+    {
+      "item": "biomesoplenty:fir_log"
+    },
+    {
+      "item": "biomesoplenty:fir_leaves"
+    }
+  ],
+  "results": [
+    {
+      "amount": 25,
+      "id": "rubberworks:resin"
+    }
+  ]
+}
