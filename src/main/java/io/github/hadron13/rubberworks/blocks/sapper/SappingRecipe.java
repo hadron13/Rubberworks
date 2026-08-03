@@ -24,7 +24,7 @@ public class SappingRecipe extends StandardProcessingRecipe<RecipeInput> {
 
         if(logItem instanceof BlockItem && leafItem instanceof BlockItem && !this.getFluidResults().isEmpty()){
             FluidStack result = this.getFluidResults().get(0);
-
+            Rubberworks.LOGGER.debug("Registered: " + ((BlockItem) logItem).getBlock().getName().getString());
             SapperBlockEntity.TreeType.registerTree(((BlockItem) logItem).getBlock(), ((BlockItem) leafItem).getBlock());
         }else{
             Rubberworks.LOGGER.error("Sapping recipe contains non-block ingredients");

@@ -3,6 +3,8 @@
 
   "rubberworks.hint.sapper.invalid.title": "Invalid Tree:",
   "rubberworks.hint.sapper.invalid": "It appears that this Sapper has no sap to extract.",
+  "rubberworks.hint.sapper.invalid_leaves.title": "Invalid Leaves:",
+  "rubberworks.hint.sapper.invalid_leaves": "It appears that manually placed leaves yield nothing to sap.",
   "rubberworks.hint.sapper.inefficient.title": "Inefficiency:",
   "rubberworks.hint.sapper.inefficient": "It appears that other sappers are slowing this one down.",
   "rubberworks.hint.compressor.reverse.title": "Direction Requirement:",

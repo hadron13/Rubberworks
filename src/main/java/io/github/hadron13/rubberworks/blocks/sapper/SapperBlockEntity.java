@@ -9,6 +9,7 @@ import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
 import io.github.hadron13.rubberworks.Rubberworks;
 import io.github.hadron13.rubberworks.RubberworksLang;
+import io.github.hadron13.rubberworks.config.RubberworksConfig;
 import io.github.hadron13.rubberworks.register.RubberworksBlockEntities;
 import io.github.hadron13.rubberworks.register.RubberworksBlocks;
 import io.github.hadron13.rubberworks.register.RubberworksFluids;
@@ -51,6 +52,7 @@ public class SapperBlockEntity extends KineticBlockEntity implements IHaveHoveri
     private float sapTimer = 0;
     public int sapperState = 0;
     private boolean valid = false;
+    private boolean unnaturalLeaves = false;
     private boolean cached = false;
     //registers a few leaves to keep track of
     public BlockPos[] leafPos = new BlockPos[NUM_LEAVES];
@@ -167,8 +169,15 @@ public class SapperBlockEntity extends KineticBlockEntity implements IHaveHoveri
         boolean kineticTooltip = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         boolean fluidTooltip = containedFluidTooltip(tooltip, isPlayerSneaking, tank.getCapability());
 
-        if(getSpeed() != 0f && !valid)
-            RubberworksLang.addHint(tooltip,"hint.sapper.invalid");
+        if(getSpeed() != 0f){
+            if(!valid){
+                if(unnaturalLeaves){
+                    RubberworksLang.addHint(tooltip,"hint.sapper.invalid_leaves");
+                }else{
+                    RubberworksLang.addHint(tooltip,"hint.sapper.invalid");
+                }
+            }
+        }
 
         if(otherSapperCounter > 0) {
             float efficiency = 1.0f/(otherSapperCounter + 1.0f);
@@ -268,7 +277,11 @@ public class SapperBlockEntity extends KineticBlockEntity implements IHaveHoveri
                 leafType = leafState.getBlock();
             }
 
-            if(leafState.getBlock() == leafType && (!leafState.hasProperty(PERSISTENT) || !leafState.getValue(PERSISTENT)) ){
+            if(leafState.getBlock() == leafType){
+                if(RubberworksConfig.common().sapperRequiresNatural.get() && leafState.hasProperty(PERSISTENT) && leafState.getValue(PERSISTENT)){
+                    unnaturalLeaves = true;
+                    continue;
+                }
                 leafPos[leafCount] = pos.immutable();
                 leafCount++;
                 if(leafCount == NUM_LEAVES) {
@@ -343,6 +356,7 @@ public class SapperBlockEntity extends KineticBlockEntity implements IHaveHoveri
         compound.putInt("sapState", sapperState);
         compound.putInt("exTime", extendedTicks);
         compound.putBoolean("val", valid);
+        compound.putBoolean("unnatural", unnaturalLeaves);
         if(clientPacket)
             compound.putInt("otherSappers", otherSapperCounter);
         super.write(compound, registries, clientPacket);
@@ -354,6 +368,7 @@ public class SapperBlockEntity extends KineticBlockEntity implements IHaveHoveri
         sapperState = compound.getInt("sapState");
         extendedTicks = compound.getInt("exTime");
         valid = compound.getBoolean("val");
+        unnaturalLeaves = compound.getBoolean("unnatural");
         if(clientPacket)
             otherSapperCounter = compound.getInt("otherSappers");
         super.read(compound, registries, clientPacket);

@@ -1,11 +1,11 @@
-// 1.21.1	2026-06-24T19:05:00.774953417	Registrate Provider for rubberworks [Registries, Data Maps, Recipes, Advancements, Loot Tables, Tags (enchantments), Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.21.1	2026-08-03T19:20:53.503171073	Registrate Provider for rubberworks [Registries, Data Maps, Recipes, Advancements, Loot Tables, Tags (enchantments), Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 65fd197f4a2f28c85e142326fb8496e7399bac19 assets/rubberworks/blockstates/compressor.json
 61b57a37c551339b8706c2e68002659807479dc5 assets/rubberworks/blockstates/resin.json
 1e9cf52b562c50e9f86d5f536f46fddd6396eb8b assets/rubberworks/blockstates/rubber_block.json
 0fd79af9b4788c9f84d142d698f23c012c808e01 assets/rubberworks/blockstates/rubber_sheet_block.json
 b267aba4a24a71fe9a1c02139e3240a2fd9eb318 assets/rubberworks/blockstates/sapper.json
-dfe1369e69188322bf817536fb053dd8764d216f assets/rubberworks/lang/en_ud.json
-eae9783bc30dbc35a21d07d92ab0d8025024c653 assets/rubberworks/lang/en_us.json
+3c60fc3c5a075a3e0f07dedc68e2fb2edbb22e7a assets/rubberworks/lang/en_ud.json
+a01b88e024a64f27ed58fed6bfa97ac8100969df assets/rubberworks/lang/en_us.json
 a319225d9a4c2aec4fac2a737ec80b406d272bc6 assets/rubberworks/models/block/resin.json
 8405e167a3ff998b664d19f91404b6d81b4268c4 assets/rubberworks/models/item/compressor.json
 f30e19161369fc49f23b34c24f444c54792469a6 assets/rubberworks/models/item/resin_bucket.json
