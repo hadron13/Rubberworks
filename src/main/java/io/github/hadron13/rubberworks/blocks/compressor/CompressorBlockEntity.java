@@ -14,6 +14,7 @@ import com.simibubi.create.foundation.item.SmartInventory;
 import com.simibubi.create.foundation.sound.SoundScapes;
 import io.github.hadron13.rubberworks.RubberworksLang;
 import io.github.hadron13.rubberworks.blocks.sapper.SapperBlock;
+import io.github.hadron13.rubberworks.compat.heat.CompressorHeat;
 import io.github.hadron13.rubberworks.register.RubberworksBlockEntities;
 import io.github.hadron13.rubberworks.register.RubberworksRecipeTypes;
 import net.createmod.catnip.data.IntAttached;
@@ -57,6 +58,7 @@ public class CompressorBlockEntity extends KineticBlockEntity {
     public static final int OUTPUT_SLOTS = 3;
     public List<Integer> spoutputIndex;
     public CompressingRecipe recipe;
+    private float speedCarry;
 
     public static final int OUTPUT_ANIMATION_TIME = 10;
     public List<IntAttached<ItemStack>>  visualizedOutputItems;
@@ -215,7 +217,16 @@ public class CompressorBlockEntity extends KineticBlockEntity {
     }
 
     public int getProcessingSpeed() {
-        return Mth.clamp((int) Math.abs(getSpeed() / 16f), 1, 512);
+        int base = Mth.clamp((int) Math.abs(getSpeed() / 16f), 1, 512);
+        float multiplier = CompressorHeat.speedMultiplier(getHeat());
+        if (multiplier == 1f) {
+            speedCarry = 0f;
+            return base;
+        }
+        float boosted = base * multiplier + speedCarry;
+        int whole = Math.max(1, (int) boosted);
+        speedCarry = Math.max(0f, boosted - whole);
+        return whole;
     }
 
 
@@ -240,7 +251,7 @@ public class CompressorBlockEntity extends KineticBlockEntity {
 
     public BlazeBurnerBlock.HeatLevel getHeat(){
         assert level != null;
-        return BasinBlockEntity.getHeatLevelOf(level.getBlockState(getBlockPos().below()));
+        return CompressorHeat.heatOf(level.getBlockState(getBlockPos().below()));
     }
 
     private void process() {
