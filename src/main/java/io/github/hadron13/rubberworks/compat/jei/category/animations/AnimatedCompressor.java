@@ -26,7 +26,7 @@ public class AnimatedCompressor extends AnimatedKinetics {
 
         blockElement(RubberworksPartialModels.COMPRESSOR_ROLL)
                 .atLocal(0, 1.65, 0)
-                .rotateBlock(-getCurrentAngle(), 0, 0)
+                .rotateBlock(-getCurrentAngle(), 270, 0)
                 .scale(scale)
                 .render(graphics);
 
