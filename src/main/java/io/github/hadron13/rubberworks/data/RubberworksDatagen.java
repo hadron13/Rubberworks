@@ -35,6 +35,7 @@ public class RubberworksDatagen {
         RubberworksGeneratedEntriesProvider generatedEntriesProvider = new RubberworksGeneratedEntriesProvider(output, lookupProvider);
         lookupProvider = generatedEntriesProvider.getRegistryProvider();
         generator.addProvider(event.includeServer(), generatedEntriesProvider);
+        generator.addProvider(event.includeServer(), new RubberworksRecipeProvider(output));
 
     }
 

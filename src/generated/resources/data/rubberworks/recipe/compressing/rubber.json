@@ -1,5 +1,6 @@
 {
   "type": "rubberworks:compressing",
+  "heat_requirement": "heated",
   "ingredients": [
     {
       "type": "neoforge:single",
@@ -10,8 +11,7 @@
   "results": [
     {
       "count": 2,
-      "id" : "rubberworks:rubber"
+      "id": "rubberworks:rubber"
     }
-  ],
-  "heat_requirement": "heated"
+  ]
 }

@@ -3,16 +3,14 @@
   "category": "misc",
   "key": {
     "C": {
-      "item": "rubberworks:rubber"
+      "item": "rubberworks:rubber_block"
     }
   },
   "pattern": [
-    "CCC",
-    "CCC",
-    "CCC"
+    "C"
   ],
   "result": {
-    "count": 1,
-    "id": "rubberworks:rubber_block"
+    "count": 9,
+    "id": "rubberworks:rubber"
   }
 }

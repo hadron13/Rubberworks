@@ -1,5 +1,6 @@
 {
   "type": "rubberworks:compressing",
+  "heat_requirement": "heated",
   "ingredients": [
     {
       "type": "neoforge:single",
@@ -9,8 +10,7 @@
   ],
   "results": [
     {
-      "id" : "minecraft:obsidian"
+      "id": "minecraft:obsidian"
     }
-  ],
-  "heat_requirement": "heated"
+  ]
 }

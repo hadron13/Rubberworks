@@ -10,6 +10,7 @@ import io.github.hadron13.rubberworks.register.RubberworksRecipeTypes;
 import com.simibubi.create.compat.jei.*;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
+import com.titammods.titamlib.client.ClientRecipes;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ItemLike;
 
@@ -193,21 +195,16 @@ public class RubberworksJEI implements IModPlugin {
     }
 
     public static void consumeAllRecipes(Consumer<? super RecipeHolder<?>> consumer) {
-        Minecraft.getInstance()
-                .getConnection()
-                .getRecipeManager()
-                .getRecipes()
-                .forEach(consumer);
+        RecipeManager manager = ClientRecipes.get();
+        if (manager != null)
+            manager.getRecipes().forEach(consumer);
     }
 
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static <T extends Recipe<?>> void consumeTypedRecipes(Consumer<RecipeHolder<?>> consumer, RecipeType<?> type) {
-        List<? extends RecipeHolder<?>> map = Minecraft.getInstance()
-                .getConnection()
-                .getRecipeManager().getAllRecipesFor((RecipeType) type);
-        if (!map.isEmpty())
-            map.forEach(consumer);
+        Collection<? extends RecipeHolder<?>> recipes = ClientRecipes.byType((RecipeType) type);
+        recipes.forEach(consumer);
     }
 
 
